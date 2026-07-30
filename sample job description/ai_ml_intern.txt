@@ -1,0 +1,5 @@
+AI/ML Engineer Intern
+
+We are looking for a B.Tech graduate or final-year student to join our engineering team. The ideal candidate has hands-on knowledge of Python, machine learning, data analysis, SQL, Git and REST APIs.
+
+You will help build and evaluate machine learning features, clean datasets with Pandas and NumPy, and create simple Flask APIs. Experience with scikit-learn, NLP, Docker or AWS is a plus. Good communication and a willingness to learn are important.

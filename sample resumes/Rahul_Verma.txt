@@ -1,0 +1,7 @@
+RAHUL VERMA
+Junior Software Developer
+
+Education: B.E. in Information Technology, 2025
+Skills: Java, JavaScript, HTML, CSS, SQL, MySQL, Git, React
+
+Experience: 1 year of web development experience. Built responsive dashboards and integrated REST APIs.

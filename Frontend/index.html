@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TalentMatch is an explainable AI resume screening workspace for focused recruiting teams.">
+  <meta name="theme-color" content="#14213d">
+  <title>TalentMatch | AI Resume Screening Web Application</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TalentMatch home"><span class="brand-mark">T</span>TalentMatch</a>
+    <nav class="nav-links" aria-label="Main navigation"><a class="active" href="/">Screening workspace</a><a href="/about">About</a></nav>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" id="upload-section">
+      <div>
+        <p class="eyebrow">Recruit smarter, faster</p>
+        <h1>Find the right candidate with confidence.</h1>
+        <p class="hero-copy">Upload a role and a set of resumes. TalentMatch uses TF-IDF and cosine similarity to give you a clear, explainable shortlist.</p>
+      </div>
+      <div class="algorithm-note"><span aria-hidden="true">+</span><div><strong>Explainable scoring</strong><small>Skills and resume text are compared directly to the role.</small></div></div>
+    </section>
+
+    <form id="screening-form" novalidate>
+      <section class="panel form-panel">
+        <div class="section-heading"><div><p class="step">01</p><h2>Job description</h2></div><span class="hint">Required</span></div>
+        <label for="job-description">Paste the job description</label>
+        <textarea id="job-description" name="job_description" rows="8" placeholder="Example: We are looking for a Python developer with Flask, SQL, Git and machine learning experience..."></textarea>
+        <div class="or-divider"><span>or</span></div>
+        <label class="file-row" for="job-file"><span class="file-icon" aria-hidden="true">&uarr;</span><span><strong>Upload a .txt file</strong><small id="job-file-name">No file selected</small></span><input id="job-file" type="file" accept=".txt"></label>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="section-heading"><div><p class="step">02</p><h2>Candidate resumes</h2></div><span class="hint">PDF or DOCX &middot; up to 10</span></div>
+        <label class="dropzone" id="dropzone" for="resumes">
+          <span class="upload-circle" aria-hidden="true">&uarr;</span>
+          <strong>Drop resumes here or browse files</strong>
+          <small>PDF and DOCX files · Maximum total upload size 16 MB</small>
+          <input id="resumes" type="file" accept=".pdf,.docx" multiple>
+        </label>
+        <div id="selected-files" class="selected-files" aria-live="polite"></div>
+      </section>
+
+      <p id="form-error" class="form-error" role="alert"></p>
+      <button id="submit-button" class="primary-button" type="submit"><span>Screen candidates</span><span class="arrow">→</span></button>
+    </form>
+
+    <section id="results-section" class="results hidden" aria-live="polite">
+      <div class="results-top"><div><p class="eyebrow">Screening complete</p><h2>Candidate ranking</h2><p id="result-summary" class="muted"></p></div><button id="new-screening" class="secondary-button">Start new screening</button></div>
+      <div class="filter-bar panel">
+        <input id="search-input" type="search" placeholder="Search candidate or skill">
+        <label>Minimum score <select id="score-filter"><option value="0">Any score</option><option value="25">25%+</option><option value="50">50%+</option><option value="75">75%+</option></select></label>
+        <button id="export-csv" class="text-button" type="button">Export CSV</button>
+      </div>
+      <div id="warning-box" class="warning hidden"></div>
+      <div id="candidate-list" class="candidate-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div><strong>TalentMatch</strong><span>AI Resume Screening by Anish Vippa</span></div><div><a href="/">Screening workspace</a><a href="/about">About</a></div></footer>
+
+  <dialog id="candidate-modal" class="candidate-modal">
+    <button id="close-modal" class="close-button" aria-label="Close details">&times;</button>
+    <div id="modal-content"></div>
+  </dialog>
+  <div id="loading" class="loading hidden"><div class="spinner"></div><p>Reading resumes and calculating ATS relevance scores...</p></div>
+  <script src="app.js"></script>
+</body>
+</html>

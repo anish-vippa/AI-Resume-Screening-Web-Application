@@ -1,0 +1,8 @@
+ANANYA SHARMA
+Aspiring Machine Learning Engineer
+
+Education: B.Tech in Computer Science, 2026
+Skills: Python, Machine Learning, scikit-learn, Pandas, NumPy, SQL, Flask, Git, REST API, NLP
+
+Experience: 1 year of internship and project experience.
+Built a resume ranking prototype using TF-IDF and cosine similarity. Created a Flask REST API and analysed datasets using Python and Pandas. Used GitHub for version control.

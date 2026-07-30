@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+Backend/uploads/
+Backend/screening.db
+.env
+outputs/
+work/
+.pytest_cache/
