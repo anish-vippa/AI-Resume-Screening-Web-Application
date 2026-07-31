@@ -35,7 +35,7 @@ flowchart LR
 - Parsing: pypdf and python-docx
 - Storage: SQLite
 - Production server: Gunicorn
-- Deployment: Render (recommended)
+- Deployment: Render 
 
 ## Folder structure
 
@@ -84,18 +84,10 @@ Open `http://127.0.0.1:5000` in a browser.
 3. Select **Screen candidates**.
 4. Review the ranked ATS relevance scores, search/filter results, open details, or export CSV.
 
-## Screenshots
-
-Add two screenshots before submission: the upload workspace and a completed ranking results screen. This keeps the source repository lean while documenting the final application experience.
 
 ## Deployment on Render
 
-1. Create a Render **Web Service** from the GitHub repository.
-2. Use build command: `pip install -r requirements.txt`
-3. Use start command: `gunicorn --chdir Backend app:app`
-4. Render reads `runtime.txt` and provides the `PORT` environment variable automatically.
-
-SQLite is appropriate for a demonstration. Render's ephemeral filesystem means results may reset after an instance restart; use PostgreSQL for persistent production data.
+Acess it here : 'https://ai-resume-screening-web-application-evzy.onrender.com/'
 
 ## Future improvements
 
@@ -106,6 +98,4 @@ SQLite is appropriate for a demonstration. Render's ephemeral filesystem means r
 - Automated test suite and CI/CD pipeline.
 - Bias testing, consent flows, retention controls, and human-review safeguards.
 
-## License
 
-This project is available under the [MIT License](LICENSE).
